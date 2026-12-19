@@ -10,7 +10,7 @@ const { execSync } = require('child_process');
 
 const SECTIONS = [
   'boot', 'privacy', 'fingerprint', 'tabs', 'lifecycle', 'groups', 'permissions', 'downloads', 'flags', 'workspaces',
-  'omnibox', 'pages', 'extensions', 'diagnostics', 'performance', 'private', 'hardening',
+  'omnibox', 'pages', 'extensions', 'diagnostics', 'performance', 'private', 'hardening', 'overlay',
 ];
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

@@ -81,7 +81,7 @@ function registerIpc(nx) {
   ipcMain.handle('nx:cmd', (e, name, arg) => {
     const w = nx.uiWindows.get(e.sender.id);
     if (!w || typeof name !== 'string' || !Object.prototype.hasOwnProperty.call(UI, name)) return null;
-    return UI[name](w, arg || {});
+    return UI[name](w, arg === undefined || arg === null ? {} : arg);   // keep false/0 intact (overlay(false) must close the overlay)
   });
 
   // ======================================================================================================
