@@ -46,8 +46,12 @@
   const put = (id, name) => { const n = $(id); const keep = [...n.children]; n.prepend(icon(name)); keep.forEach((k) => n.append(k)); };
 
   put('#back', 'back'); put('#forward', 'forward'); put('#reload', 'reload'); put('#star', 'star'); put('#shield', 'shield');
-  put('#dl', 'download'); put('#menu', 'menu'); put('#newtab', 'plus'); put('#side-newtab', 'plus'); put('#side-collapse', 'sidebar');
+  put('#dl', 'download'); put('#newtab', 'plus'); put('#side-newtab', 'plus'); put('#side-collapse', 'sidebar');
   for (const b of document.querySelectorAll('#side-foot [data-page]')) b.append(icon({ downloads: 'download', history: 'clock', settings: 'gear' }[b.dataset.page]));
+
+  // Menu button: three dots that morph into the Nevix "N" while the menu is open (path `d` is CSS-animated).
+  $('#menu').innerHTML = '<svg viewBox="0 0 24 24" class="morph"><path class="m1" d="M12 5 L12 5.01"/><path class="m2" d="M12 12 L12 12.01"/><path class="m3" d="M12 19 L12 19.01"/></svg>';
+  const syncMenu = () => $('#menu').classList.toggle('open', !!(panel && panel.kind === 'menu'));
 
   const IS_MAC = nx.platform === 'darwin';
   document.documentElement.classList.toggle('mac', IS_MAC);
@@ -231,7 +235,7 @@
       else if (/^https?:/.test(a.url)) { si.classList.add('insecure'); ic = 'unlock'; }
     }
     si.replaceChildren(icon(a && a.shieldsOff ? 'shieldoff' : ic));
-    $('#star').classList.toggle('on', !!(a && a.bookmarked));
+    { const on = !!(a && a.bookmarked), st = $('#star'); if (on && !st.classList.contains('on')) { st.classList.remove('pop'); void st.offsetWidth; st.classList.add('pop'); } st.classList.toggle('on', on); }
     $('#star').style.display = a && /^https?:/.test(a.rawUrl) ? '' : 'none';
     const z = $('#zoom');
     z.hidden = !a || !a.zoom;
@@ -269,7 +273,7 @@
   }
   function closePanel() {
     if (!panel && overlay.hidden) return;
-    panel = null;
+    panel = null; syncMenu();
     overlay.hidden = true;
     panelEl.replaceChildren();
     panelEl.removeAttribute('style');
@@ -291,7 +295,7 @@
 
   function showPanel(kind, rerender, data) {
     if (!S) return;
-    if (!rerender) { panel = { kind, data }; openOverlay(kind === 'palette'); }
+    if (!rerender) { panel = { kind, data }; syncMenu(); openOverlay(kind === 'palette'); }
     else if (!panel || panel.kind !== kind) return;
     panelEl.replaceChildren();
     panelEl.removeAttribute('style');
@@ -483,7 +487,7 @@
       return row;
     })));
   }
-  function closePanelKeepFocus() { panel = null; overlay.hidden = true; panelEl.replaceChildren(); panelEl.removeAttribute('style'); nx.cmd('overlay', false); }
+  function closePanelKeepFocus() { panel = null; syncMenu(); overlay.hidden = true; panelEl.replaceChildren(); panelEl.removeAttribute('style'); nx.cmd('overlay', false); }
   function chooseSuggestion(s, newTab) {
     closePanelKeepFocus();
     urlInput.blur();

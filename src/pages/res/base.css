@@ -89,3 +89,42 @@ table.grid td.num, table.grid th.num { text-align: right; font-family: var(--fon
 .tabsnav button { background: none; padding: 8px 14px; color: var(--color-text-secondary); border-bottom: 2px solid transparent; font-weight: 600; }
 .tabsnav button:hover { color: var(--color-text); }
 .tabsnav button.on { color: var(--color-text); border-bottom-color: var(--color-primary); }
+
+/* ===== shape & motion layer (matches the browser chrome): outlined pills, line highlights, soft entrances ===== */
+:root { --ease: cubic-bezier(.3,.7,.2,1); --ease-spring: cubic-bezier(.34,1.56,.64,1); }
+.btn { position: relative; overflow: hidden; z-index: 0; border-radius: 99px; background: none; border: 1px solid var(--color-border); color: var(--color-text); transition: color .25s var(--ease), border-color .25s, transform .15s; }
+.btn::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--color-text); transform: translateX(-101%); transition: transform .3s var(--ease); }
+.btn:hover { background: none; border-color: var(--color-text); color: var(--color-background); }
+.btn:hover::before { transform: translateX(0); }
+.btn:active { transform: scale(.97); }
+.btn.primary { background: var(--color-text); border-color: var(--color-text); color: var(--color-background); }
+.btn.primary::before { background: var(--color-text-secondary); }
+.btn.primary:hover { background: var(--color-text); border-color: var(--color-text-secondary); }
+.btn.danger { background: none; border-color: var(--color-danger); color: var(--color-danger-text); }
+.btn.danger::before { background: var(--color-danger); }
+.btn.danger:hover { background: none; color: var(--color-on-danger); }
+.btn.ghost { border-color: transparent; color: var(--color-text-secondary); } .btn.ghost::before { display: none; }
+.btn.ghost:hover { background: none; color: var(--color-text); border-color: transparent; text-decoration: underline; text-underline-offset: 4px; }
+input[type=text], input[type=number], input[type=search], input[type=password], select, textarea { border-radius: 99px; background: var(--color-surface-secondary); border: 1px solid transparent; transition: border-color .2s, background .2s; }
+textarea { border-radius: 14px; }
+input:hover, select:hover, textarea:hover { border-color: var(--color-border); }
+input:focus, select:focus, textarea:focus { border-color: var(--color-text-secondary); background: var(--color-background); }
+.list, .card, .stat, .tablewrap, .dialog { border-radius: 14px; background: none; border-color: var(--color-border); }
+.item:hover, table.grid tr:hover td { background: none; }
+.item { position: relative; transition: padding-left .2s var(--ease); }
+.item::before { content: ''; position: absolute; left: 0; top: 18%; bottom: 18%; width: 2px; background: var(--color-text); transform: scaleY(0); transition: transform .2s var(--ease); }
+.item:hover { padding-left: 18px; } .item:hover::before { transform: scaleY(1); }
+.stat, .card { transition: border-color .2s, transform .25s var(--ease); } .stat:hover, .card:hover { border-color: var(--color-text-secondary); transform: translateY(-2px); }
+.fav, .badge, kbd { border-radius: 99px; } kbd { border-radius: 6px; }
+.tabsnav button { position: relative; border-bottom: 0; transition: color .2s; }
+.tabsnav button::after { content: ''; position: absolute; left: 14px; right: 14px; bottom: 0; height: 2px; background: var(--color-text); transform: scaleX(0); transition: transform .28s var(--ease); }
+.tabsnav button.on::after, .tabsnav button:hover::after { transform: scaleX(1); } .tabsnav button:hover:not(.on)::after { transform: scaleX(.4); }
+.bar, .bar > i { border-radius: 99px; } .bar > i { transition: width .4s var(--ease); background: var(--color-text); }
+.switch { transition: background .25s var(--ease); } .switch::after { transition: transform .3s var(--ease-spring); }
+.switch.on { background: var(--color-text); }
+.page > *, .dialog { animation: rise .35s var(--ease) both; }
+.page > *:nth-child(2) { animation-delay: .04s; } .page > *:nth-child(3) { animation-delay: .08s; } .page > *:nth-child(n+4) { animation-delay: .12s; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+.dialog-backdrop { animation: fade .2s both; } @keyframes fade { from { opacity: 0; } }
+.toast { border-radius: 99px; transform: translate(-50%, 6px); transition: opacity .2s, transform .25s var(--ease); } .toast.show { transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
