@@ -101,7 +101,7 @@
     const hostMain = v ? $('#side-tabs') : $('#tabs');
     const hostPins = v ? $('#side-pins') : null;
     const ids = new Set(S.tabs.map((t) => t.id));
-    for (const [id, e] of tabEls) if (!ids.has(id)) { e.remove(); tabEls.delete(id); }
+    for (const [id, e] of tabEls) if (!ids.has(id)) { e.classList.add('closing'); setTimeout(() => e.remove(), 170); tabEls.delete(id); }
     const gids = new Set(S.groups.map((g) => g.id));
     for (const [id, e] of chipEls) if (!gids.has(id)) { e.remove(); chipEls.delete(id); }
     const order = [];     // desired child order of hostMain
@@ -220,6 +220,7 @@
     $('#forward').disabled = !a || !a.canForward;
     const reloadBtn = $('#reload');
     const wantStop = a && a.loading;
+    document.body.classList.toggle('loading', !!wantStop);
     if (reloadBtn._stop !== wantStop) { reloadBtn._stop = wantStop; reloadBtn.replaceChildren(icon(wantStop ? 'stop' : 'reload')); reloadBtn.title = wantStop ? 'Stop' : 'Reload'; }
     const shown = a ? a.url : '';
     if (document.activeElement !== urlInput || !omniEdited) {
@@ -244,7 +245,9 @@
     const total = c ? c.ads + c.trackers + c.upgrades : 0;
     const sc = $('#shield-count');
     sc.hidden = !total || (a && a.shieldsOff);
-    sc.textContent = total > 99 ? '99+' : total;
+    const shownCount = total > 99 ? '99+' : String(total);
+    if (sc.textContent !== shownCount && total) { sc.classList.remove('bump'); void sc.offsetWidth; sc.classList.add('bump'); $('#shield').classList.remove('ping'); void $('#shield').offsetWidth; $('#shield').classList.add('ping'); }
+    sc.textContent = shownCount;
     $('#shield').classList.toggle('off', !!(a && a.shieldsOff));
     if (S.private && !$('.private-badge')) $('#toolbar .grp:last-child').prepend(el('div', { class: 'private-badge' }, icon('mask', 14), 'private'));
     if (panel && panel.kind === 'shield') showPanel('shield', true);
@@ -592,7 +595,7 @@
   nx.on('state', render);
   nx.on('bookmarks', (b) => { bookmarks = b; renderBookmarks(); });
   nx.on('downloads', (d) => { downloads = d; $('#dl').classList.toggle('active-dl', d.some((x) => x.state === 'progressing')); if (panel && panel.kind === 'downloads') showPanel('downloads', true); });
-  nx.on('download-started', () => { if (!panel) $('#dl-dot').hidden = false; });
+  nx.on('download-started', () => { if (!panel) { $('#dl-dot').hidden = false; $('#dl-dot').classList.add('live'); const d = $('#dl'); d.classList.remove('ping'); void d.offsetWidth; d.classList.add('ping'); } });
   nx.on('toast', (msg) => {
     const t = $('#toast'); const m = typeof msg === 'string' ? { text: msg } : msg;
     t.textContent = m.text; t.classList.toggle('danger', !!m.danger); t.classList.add('show');
