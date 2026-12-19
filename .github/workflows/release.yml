@@ -21,10 +21,13 @@ jobs:
           path: |
             dist/Nevix-Setup.exe
             dist/Nevix-Portable.exe
-      - name: Publish release assets
-        if: startsWith(github.ref, 'refs/tags/v')
+      - name: Publish release (tags use the tag; manual runs create v0.2.<run number>)
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || format('v0.2.{0}', github.run_number) }}
+          target_commitish: ${{ github.sha }}
+          name: Nevix ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || format('v0.2.{0}', github.run_number) }} (Windows x64)
+          body: Built by GitHub Actions on windows-latest from ${{ github.sha }}. Not code-signed, so Windows SmartScreen will warn. Nevix-Setup.exe is the installer; Nevix-Portable.exe needs no install and keeps its profile in NevixData beside the exe.
           files: |
             dist/Nevix-Setup.exe
             dist/Nevix-Portable.exe
