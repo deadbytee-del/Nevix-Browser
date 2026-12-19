@@ -18,7 +18,7 @@ const SCHEMA = [
   { type: 'action', action: 'import-browser', category: 'General', title: 'Import from another browser', label: 'Choose what to import…', description: 'Reads bookmarks (and optionally history) from Chrome, Edge, Brave, Vivaldi, Opera or Firefox on this computer. Nothing leaves your device.' },
   // ---- Appearance
   { key: 'general.theme', category: 'Appearance', title: 'Theme', type: 'select', options: [['dark', 'Dark'], ['light', 'Light'], ['system', 'Match system']], description: 'Nevix is designed dark-first; the light theme is derived from the same palette.' },
-  { key: 'general.accent', category: 'Appearance', title: 'Accent colour', type: 'color', description: 'Overrides the primary colour everywhere. Leave empty to use the Nevix palette (#9D64A3).', allowEmpty: true },
+  { key: 'general.accent', category: 'Appearance', title: 'Accent colour', type: 'color', description: 'Overrides the primary colour everywhere. Leave empty to use the Nevix palette (#A4A8AC).', allowEmpty: true },
   { key: 'general.verticalTabs', category: 'Appearance', title: 'Vertical tabs', type: 'toggle', description: 'Show tabs in a collapsible sidebar instead of a strip.', flag: 'nevix-enable-vertical-tabs' },
   { key: 'general.bookmarksBar', category: 'Appearance', title: 'Show bookmarks bar', type: 'toggle', description: 'A slim row of your bookmarks under the address bar.' },
   // ---- Tabs

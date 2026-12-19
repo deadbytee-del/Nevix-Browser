@@ -1,53 +1,53 @@
 'use strict';
 // Single source of truth for Nevix's visual identity. Served to every UI and internal page as
 // nevix://res/tokens.css and used by the main process (window background, reader mode).
-// Brand colours: primary #9D64A3, background #1F171D, danger #783124.
+// Palette: Black, Dark Silver, Onyx, Deep Gray Silver, white text; danger red #783124 only for danger/blocking.
 
 const DARK = {
-  'color-background': '#1F171D',
-  'color-surface': '#281E26',
-  'color-surface-secondary': '#322730',
-  'color-surface-tertiary': '#3E313B',
-  'color-border': '#43353F',
-  'color-text': '#EDE5EB',
-  'color-text-secondary': '#A89AA5',
-  'color-primary': '#9D64A3',
-  'color-on-primary': '#0E080D',
-  'color-primary-text': '#C99BCF',
+  'color-background': '#000000',            // Black
+  'color-surface': '#0E0F10',
+  'color-surface-secondary': '#1A1C1D',     // Onyx (darkened for panels)
+  'color-surface-tertiary': '#2A2D2F',
+  'color-border': '#3D4043',                // Deep Gray Silver
+  'color-text': '#FFFFFF',
+  'color-text-secondary': '#A4A8AC',        // Dark Silver
+  'color-primary': '#A4A8AC',
+  'color-on-primary': '#000000',
+  'color-primary-text': '#D3D6D9',
   'color-danger': '#783124',
   'color-danger-text': '#E58F7D',
-  'color-on-danger': '#FFF1EC',
+  'color-on-danger': '#FFFFFF',
   'color-warning': '#C99A4E',
   'color-success': '#74B08D',
-  'color-scrim': 'rgba(12, 7, 11, .62)',
+  'color-scrim': 'rgba(0, 0, 0, .7)',
 };
 
 const LIGHT = {
-  'color-background': '#EFE8ED',
-  'color-surface': '#F8F4F7',
-  'color-surface-secondary': '#E6DCE3',
-  'color-surface-tertiary': '#D8CBD3',
-  'color-border': '#CDBFC8',
-  'color-text': '#1F171D',
-  'color-text-secondary': '#665762',
-  'color-primary': '#7E4A84',
+  'color-background': '#E9EAEB',
+  'color-surface': '#F6F6F7',
+  'color-surface-secondary': '#DCDDDF',
+  'color-surface-tertiary': '#CBCDD0',
+  'color-border': '#B3B6BA',
+  'color-text': '#000000',
+  'color-text-secondary': '#4A4D52',
+  'color-primary': '#353839',
   'color-on-primary': '#FFFFFF',
-  'color-primary-text': '#6A3A70',
+  'color-primary-text': '#1A1C1D',
   'color-danger': '#783124',
   'color-danger-text': '#8E3322',
-  'color-on-danger': '#FFF1EC',
+  'color-on-danger': '#FFFFFF',
   'color-warning': '#8A6016',
   'color-success': '#2F7A4D',
-  'color-scrim': 'rgba(31, 23, 29, .35)',
+  'color-scrim': 'rgba(0, 0, 0, .35)',
 };
 
-// Private windows: same identity, a darker, slightly cooler ground so they're unmistakable.
+// Private windows: pure black ground with deeper panels so they're unmistakable.
 const PRIVATE = {
-  'color-background': '#150F14',
-  'color-surface': '#1D151B',
-  'color-surface-secondary': '#271D25',
-  'color-surface-tertiary': '#33262F',
-  'color-border': '#3A2C36',
+  'color-background': '#000000',
+  'color-surface': '#070808',
+  'color-surface-secondary': '#121314',
+  'color-surface-tertiary': '#1E2021',
+  'color-border': '#2E3133',
 };
 
 const FONT_UI = `system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif`;

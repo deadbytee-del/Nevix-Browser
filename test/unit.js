@@ -268,7 +268,7 @@ t('settings schema: complete, valid, every setting has a safe default', () => {
   assert.deepStrictEqual(CATEGORIES, ['General', 'Appearance', 'Tabs', 'Privacy', 'Security', 'Performance', 'Network', 'Downloads', 'Extensions', 'Shortcuts', 'Search', 'Sync', 'Developer', 'Flags', 'Advanced']);
 });
 t('theme: brand colours and contrast', () => {
-  assert.strictEqual(theme.DARK['color-primary'], '#9D64A3'); assert.strictEqual(theme.DARK['color-background'], '#1F171D'); assert.strictEqual(theme.DARK['color-danger'], '#783124');
+  assert.strictEqual(theme.DARK['color-primary'], '#A4A8AC'); assert.strictEqual(theme.DARK['color-background'], '#000000'); assert.strictEqual(theme.DARK['color-danger'], '#783124');
   const lum = (h) => { const c = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
   const cr = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q2) => q2 - p); return (x + 0.05) / (y + 0.05); };
   for (const [name, set] of [['dark', theme.DARK], ['light', theme.LIGHT]]) {

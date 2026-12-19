@@ -10,7 +10,7 @@ module.exports = async ({ nx, w, check, sleep, waitFor, consoleErrors, shot }) =
     await sleep(500);
     const info = await t.wc.executeJavaScript('({h1: !!document.querySelector("h1,h2,header"), len: document.body.innerText.length, bg: getComputedStyle(document.body).backgroundColor})');
     check(`nevix://${p} renders`, info.h1 && info.len > 20, info);
-    check(`nevix://${p} uses brand background`, info.bg === 'rgb(31, 23, 29)', info.bg);
+    check(`nevix://${p} uses brand background`, info.bg === 'rgb(0, 0, 0)', info.bg);
     check(`nevix://${p} no console errors`, errs.length === 0, errs);
     if (p === 'settings') shot('pages-settings');
     w.closeTab(t.id);

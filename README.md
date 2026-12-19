@@ -27,7 +27,7 @@ npm run dist           # installers for the current OS (electron-builder)
 
 ## Design
 
-Flat, dark, monospace-accented. Everything reads from design tokens in `src/main/theme.js` (served as `nevix://res/tokens.css`): primary `#9D64A3`, background `#1F171D`; dark red `#783124` is used only for danger/blocking/destructive actions.
+Flat, dark, monospace-accented. Everything reads from design tokens in `src/main/theme.js` (served as `nevix://res/tokens.css`): Black `#000000` ground, Onyx panels, Deep Gray Silver `#3D4043` borders, Dark Silver `#A4A8AC` accents and secondary text, white text; dark red `#783124` is used only for danger/blocking/destructive actions.
 
 ## Windows
 
